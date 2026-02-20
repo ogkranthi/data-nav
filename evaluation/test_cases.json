@@ -1,0 +1,92 @@
+[
+    {
+        "id": 1,
+        "question": "How many completed trips are there in total?",
+        "expected_sql": "SELECT COUNT(*) as total_completed_trips FROM trips WHERE status = 'completed'",
+        "difficulty": "easy"
+    },
+    {
+        "id": 2,
+        "question": "What are the top 5 cities by number of completed trips?",
+        "expected_sql": "SELECT city, COUNT(*) as trip_count FROM trips WHERE status = 'completed' GROUP BY city ORDER BY trip_count DESC LIMIT 5",
+        "difficulty": "easy"
+    },
+    {
+        "id": 3,
+        "question": "How many active drivers are there in each city?",
+        "expected_sql": "SELECT city, COUNT(*) as driver_count FROM drivers WHERE status = 'active' GROUP BY city ORDER BY driver_count DESC",
+        "difficulty": "easy"
+    },
+    {
+        "id": 4,
+        "question": "What is the average trip distance by vehicle type?",
+        "expected_sql": "SELECT vehicle_type, AVG(distance_miles) as avg_distance FROM trips WHERE status = 'completed' GROUP BY vehicle_type ORDER BY avg_distance DESC",
+        "difficulty": "easy"
+    },
+    {
+        "id": 5,
+        "question": "What is the total revenue by payment method?",
+        "expected_sql": "SELECT p.payment_method, SUM(p.total_amount) as total_revenue FROM payments p JOIN trips t ON p.trip_id = t.trip_id WHERE t.status = 'completed' GROUP BY p.payment_method ORDER BY total_revenue DESC",
+        "difficulty": "medium"
+    },
+    {
+        "id": 6,
+        "question": "Which drivers have the highest average trip ratings with at least 5 trips in the database?",
+        "expected_sql": "SELECT d.first_name, d.last_name, AVG(t.rating) as avg_rating, COUNT(*) as trip_count FROM drivers d JOIN trips t ON d.driver_id = t.driver_id WHERE t.status = 'completed' AND t.rating IS NOT NULL GROUP BY d.driver_id HAVING COUNT(*) >= 5 ORDER BY avg_rating DESC LIMIT 10",
+        "difficulty": "medium"
+    },
+    {
+        "id": 7,
+        "question": "What is the average surge multiplier during very_high demand periods by city?",
+        "expected_sql": "SELECT city, AVG(surge_multiplier) as avg_surge FROM surge_pricing WHERE demand_level = 'very_high' GROUP BY city ORDER BY avg_surge DESC",
+        "difficulty": "medium"
+    },
+    {
+        "id": 8,
+        "question": "What percentage of trips were cancelled in each city?",
+        "expected_sql": "SELECT city, ROUND(100.0 * SUM(CASE WHEN status = 'cancelled' THEN 1 ELSE 0 END) / COUNT(*), 2) as cancellation_rate FROM trips GROUP BY city ORDER BY cancellation_rate DESC",
+        "difficulty": "medium"
+    },
+    {
+        "id": 9,
+        "question": "What are the top 10 busiest pickup locations by trip count?",
+        "expected_sql": "SELECT pickup_location, COUNT(*) as trip_count FROM trips GROUP BY pickup_location ORDER BY trip_count DESC LIMIT 10",
+        "difficulty": "medium"
+    },
+    {
+        "id": 10,
+        "question": "What is the average revenue per trip broken down by city and vehicle type?",
+        "expected_sql": "SELECT t.city, t.vehicle_type, AVG(p.total_amount) as avg_revenue FROM trips t JOIN payments p ON t.trip_id = p.trip_id WHERE t.status = 'completed' GROUP BY t.city, t.vehicle_type ORDER BY t.city, avg_revenue DESC",
+        "difficulty": "hard"
+    },
+    {
+        "id": 11,
+        "question": "Which rider tier generates the most total revenue?",
+        "expected_sql": "SELECT r.rider_tier, SUM(p.total_amount) as total_revenue FROM riders r JOIN trips t ON r.rider_id = t.rider_id JOIN payments p ON t.trip_id = p.trip_id WHERE t.status = 'completed' GROUP BY r.rider_tier ORDER BY total_revenue DESC",
+        "difficulty": "hard"
+    },
+    {
+        "id": 12,
+        "question": "What is the month-over-month trip count trend for 2024?",
+        "expected_sql": "SELECT strftime('%Y-%m', trip_date) as month, COUNT(*) as trip_count FROM trips WHERE trip_date LIKE '2024%' GROUP BY month ORDER BY month",
+        "difficulty": "hard"
+    },
+    {
+        "id": 13,
+        "question": "What is the average tip percentage relative to base fare by vehicle type?",
+        "expected_sql": "SELECT t.vehicle_type, AVG(CASE WHEN p.base_fare > 0 THEN (p.tips / p.base_fare) * 100 ELSE 0 END) as avg_tip_pct FROM trips t JOIN payments p ON t.trip_id = p.trip_id WHERE t.status = 'completed' GROUP BY t.vehicle_type ORDER BY avg_tip_pct DESC",
+        "difficulty": "hard"
+    },
+    {
+        "id": 14,
+        "question": "How many diamond tier riders are there in each city and what is their average number of rides?",
+        "expected_sql": "SELECT city, COUNT(*) as diamond_count, AVG(total_rides) as avg_rides FROM riders WHERE rider_tier = 'diamond' GROUP BY city ORDER BY diamond_count DESC",
+        "difficulty": "easy"
+    },
+    {
+        "id": 15,
+        "question": "What are the top 5 most common pickup-dropoff location pairs?",
+        "expected_sql": "SELECT pickup_location, dropoff_location, COUNT(*) as trip_count FROM trips GROUP BY pickup_location, dropoff_location ORDER BY trip_count DESC LIMIT 5",
+        "difficulty": "hard"
+    }
+]

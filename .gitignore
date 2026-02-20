@@ -1,0 +1,12 @@
+.env
+__pycache__/
+*.pyc
+*.pyo
+db/uber_data.db
+evaluation/results.json
+.streamlit/
+*.egg-info/
+dist/
+build/
+.venv/
+venv/

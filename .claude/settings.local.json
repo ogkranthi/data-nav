@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(ls:*)",
+      "Bash(dir:*)",
+      "WebFetch(domain:docs.fireworks.ai)",
+      "WebFetch(domain:fireworks.ai)",
+      "Bash(python:*)",
+      "Bash(pip install:*)"
+    ]
+  }
+}
